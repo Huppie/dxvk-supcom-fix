@@ -6,8 +6,8 @@ Report problems here, not to DXVK or FAF.
 
 Adapter-group support was merged into upstream DXVK on 12 November 2026
 ([#6024](https://github.com/doitsujin/dxvk/pull/6024)) but is not in a DXVK release yet; the
-latest release is 2.7.1. These builds bring it to DXVK 2.7.1 and add a fix for three or more
-screens that upstream doesn't have.
+latest release, 3.1.1, is older than the merge. These builds bring it to DXVK 2.7.1, the
+version faf-linux ships, and add a fix for three or more screens that upstream doesn't have.
 
 Download a build from [Releases](../../releases). There are two kinds:
 
@@ -24,8 +24,8 @@ Take the highest `N` of the kind you need.
 
 Supreme Commander / Forged Alliance draws its second-screen view through one D3D9
 *adapter-group* device (`D3DCREATE_ADAPTERGROUP_DEVICE`, two heads, one `Present`).
-DXVK up to 2.7.1 doesn't support that, so under Wine/Proton the second screen stays dark or the
-main screen drops to a low resolution. The adapter-group patches add that support to DXVK's
+No DXVK release up to 3.1.1 supports that, so under Wine/Proton the second screen stays dark or
+the main screen drops to a low resolution. The adapter-group patches add that support to DXVK's
 d3d9 (`d3d9.adapterGroups`).
 
 - **`v2.7.1` builds**: switched on for `SupremeCommander.exe` and `ForgedAlliance.exe` through
