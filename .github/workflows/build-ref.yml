@@ -10,6 +10,7 @@ on:
 
 env:
   UPSTREAM: doitsujin/dxvk
+  LATEST_REF: v2.7.1  # the DXVK version faf-linux ships; its build keeps the Latest badge
 
 jobs:
   resolve:
@@ -37,7 +38,8 @@ jobs:
 
           if git ls-remote --exit-code "$url" "refs/tags/$ref" >/dev/null; then
             sha=$(gh api "repos/$UPSTREAM/commits/$ref" -q .sha)
-            version="${ref#v}"; base="$ref"; latest=true
+            version="${ref#v}"; base="$ref"; latest=false
+            [[ "$ref" != "$LATEST_REF" ]] || latest=true
           elif [[ "$ref" =~ ^[0-9a-f]{7,40}$ ]]; then
             sha=$(gh api "repos/$UPSTREAM/commits/$ref" -q .sha)
             status=$(gh api "repos/$UPSTREAM/compare/master...$sha" -q .status)

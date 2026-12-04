@@ -4,33 +4,35 @@
 for Supreme Commander and Forged Alliance players on Linux. Not affiliated with DXVK or FAF.
 Report problems here, not to DXVK or FAF.
 
-Adapter-group support was merged into upstream DXVK on 12 November 2026
-([#6024](https://github.com/doitsujin/dxvk/pull/6024)) but is not in a DXVK release yet; the
-latest release, 3.1.1, is older than the merge. These builds bring it to DXVK 2.7.1, the
-version faf-linux ships, and add a fix for three or more screens that upstream doesn't have.
+Adapter-group support is part of official DXVK since version 3.2 (26 November 2026,
+[#6024](https://github.com/doitsujin/dxvk/pull/6024)). With two screens and DXVK 3.2 or later
+you don't need these builds. They bring the support to DXVK 2.7.1, the version faf-linux
+ships, and add a fix for three or more screens that DXVK doesn't have.
 
-Download a build from [Releases](../../releases). There are two kinds:
+Download a build from [Releases](../../releases). There are three kinds:
 
 - **`v2.7.1-adaptergroups.N`**: DXVK 2.7.1, the version faf-linux ships, plus the backported
   adapter-group patches and the three-screen fix. Recommended for faf-linux: only `d3d9.dll`
   differs from what you already run.
-- **`master-<sha8>-adaptergroups.N`**: upstream DXVK master (commit `<sha8>`) plus the patches
-  it still lacks; since the merge that is only the three-screen fix. Use it only with a newer
-  DXVK, for example in a recent Proton.
+- **`v3.2-adaptergroups.N`** and later versions: that official DXVK release plus the
+  three-screen fix. Only needed with three or more displays, where your Wine or Proton
+  already uses that DXVK version.
+- **`master-<sha8>-adaptergroups.N`**: upstream DXVK master (commit `<sha8>`) plus the
+  three-screen fix. For testing.
 
-Take the highest `N` of the kind you need.
+Take the highest `N` of the kind you need. The Latest badge stays on the build for faf-linux.
 
 ## What it fixes
 
 Supreme Commander / Forged Alliance draws its second-screen view through one D3D9
 *adapter-group* device (`D3DCREATE_ADAPTERGROUP_DEVICE`, two heads, one `Present`).
-No DXVK release up to 3.1.1 supports that, so under Wine/Proton the second screen stays dark or
+DXVK before 3.2 doesn't support that, so under Wine/Proton the second screen stays dark or
 the main screen drops to a low resolution. The adapter-group patches add that support to DXVK's
 d3d9 (`d3d9.adapterGroups`).
 
 - **`v2.7.1` builds**: switched on for `SupremeCommander.exe` and `ForgedAlliance.exe` through
   DXVK's app profile; other games are unaffected.
-- **`master` builds**: on by default, as in upstream DXVK. Other D3D9 games then see each
+- **`v3.2` and later, `master` builds**: on by default, as in official DXVK. Other D3D9 games then see each
   display as its own adapter, as on Windows, and only get a multi-screen device if they ask
   for one.
 
@@ -111,8 +113,8 @@ as upstream's `package-release.sh`. A build of ref `X` uses `patches/X/` if it e
   sets already released with identical patches are skipped.
 - **Manual run**: run the workflow with `dxvk_ref` (tag, branch or commit; empty = latest
   DXVK release), for example `gh workflow run build -f dxvk_ref=v2.7.1`.
-- **Weekly run**: paused until a DXVK release the patches apply to; re-enable the `schedule:`
-  line in `build.yml`.
+- **Weekly run**: every Monday, builds DXVK's latest release with `patches/master` unless that
+  build was already released. A failure opens an issue.
 
 ## License
 
